@@ -1,12 +1,22 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", Arial, system-ui, sans-serif;
+  --color-stone-950: #111B2D;
+  --color-stone-900: #111B2D;
+  --color-stone-800: #1E293B;
+  --color-stone-700: #334155;
+  --color-stone-600: #475569;
+  --color-stone-500: #475569;
+  --color-stone-400: #94A3B8;
+  --color-stone-300: #CBD5E1;
+  --color-stone-200: #E2E8F0;
+  --color-stone-100: #F1F5F9;
+  --color-stone-50: #F6F4ED;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   
-  --color-nobel-gold: #C5A059;
+  --color-orbit: #FFB415;
 }
 
 @layer base {
@@ -15,7 +25,7 @@
   }
   
   body {
-    @apply antialiased text-stone-800 bg-[#F9F8F4];
+    @apply antialiased text-stone-800 bg-[#F6F4ED];
   }
 }
 
@@ -48,3 +58,15 @@
     transform: translateY(0);
   }
 }
+
+h2,h3 {font-weight:700;letter-spacing:-.035em}
+section:not(.text-white) .text-orbit:not(.bg-stone-900), nav a:hover, .fixed a:hover {color:#111B2D;text-decoration:underline .09em #FFB415;text-underline-offset:.14em}
+section.text-white .text-stone-500,footer .text-stone-500 {color:#cbd5e1}
+button[type=submit],nav a[href="#contact"]:last-child,.fixed a.rounded-full {background:#FFB415;color:#111B2D}
+button[type=submit]:hover,nav a.rounded-full:hover,.fixed a.rounded-full:hover {background:#111B2D;color:white}
+@media(max-width:640px){h2{font-size:clamp(2rem,9vw,3rem)}}
+section:not(.text-white) .text-stone-400 { color:#475569 }
+header p,header a { color:#CBD5E1 }
+header > div:first-child { mix-blend-mode:screen }
+@media(max-width:768px){nav img {width:120px}}
+

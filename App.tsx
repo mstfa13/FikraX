@@ -4,6 +4,8 @@
  * SPDX-License-Identifier: Apache-2.0
 */
 
+import primaryLogo from './FikraX-Primary.svg';
+import reverseLogo from './FikraX-Reverse.svg';
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { HeroScene, StudioScene } from './components/QuantumScene';
@@ -23,10 +25,10 @@ const TeamCard = ({ name, role, delay }: { name: string, role: string, delay: st
       transition={{ duration: 0.6, delay: parseFloat(delay) }}
       className="flex flex-col group items-center p-10 bg-white rounded-2xl border border-stone-100 shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-xl transition-all duration-500 w-full hover:-translate-y-2"
     >
-      <div className="w-20 h-20 bg-stone-50 rounded-full mb-6 flex items-center justify-center text-stone-300 group-hover:text-nobel-gold transition-colors duration-500">
-        <div className="w-12 h-12 border border-current rounded-full flex items-center justify-center font-serif text-xl italic">{name.charAt(0)}</div>
+      <div className="w-20 h-20 bg-stone-50 rounded-full mb-6 flex items-center justify-center text-stone-300 group-hover:text-orbit transition-colors duration-500">
+        <div className="w-12 h-12 border border-current rounded-full flex items-center justify-center font-sans text-xl italic">{name.charAt(0)}</div>
       </div>
-      <h3 className="font-serif text-2xl text-stone-900 text-center mb-2 tracking-tight">{name}</h3>
+      <h3 className="font-sans text-2xl text-stone-900 text-center mb-2 tracking-tight">{name}</h3>
       <p className="text-[10px] text-stone-400 font-bold uppercase tracking-[0.2em] text-center leading-relaxed">{role}</p>
     </motion.div>
   );
@@ -49,8 +51,8 @@ const CaseStudyCard = ({ title, category, description, image, link }: { title: s
                     </div>
                 </div>
             </div>
-            <div className="inline-block mb-3 text-[10px] font-bold tracking-[0.3em] text-nobel-gold uppercase">{category}</div>
-            <h3 className="font-serif text-3xl text-stone-900 mb-4 group-hover:text-nobel-gold transition-colors tracking-tight">{title}</h3>
+            <div className="inline-block mb-3 text-[10px] font-bold tracking-[0.3em] text-orbit uppercase">{category}</div>
+            <h3 className="font-sans text-3xl text-stone-900 mb-4 group-hover:text-orbit transition-colors tracking-tight">{title}</h3>
             <p className="text-stone-500 text-base leading-relaxed font-light line-clamp-3">{description}</p>
         </motion.div>
     );
@@ -115,22 +117,20 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F9F8F4] text-stone-800 selection:bg-nobel-gold selection:text-white">
+    <div className="min-h-screen bg-[#F6F4ED] text-stone-800 selection:bg-orbit selection:text-stone-900">
       
       {/* Navigation */}
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-[#F9F8F4]/90 backdrop-blur-md shadow-sm py-4' : 'bg-transparent py-6'}`}>
+      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-[#F6F4ED] backdrop-blur-md shadow-sm py-4' : 'bg-[#F6F4ED] py-3'}`}>
         <div className="container mx-auto px-6 flex justify-between items-center">
           <div className="flex items-center gap-4 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-            <span className={`font-serif font-bold text-lg tracking-wide transition-opacity ${scrolled ? 'opacity-100' : 'opacity-0 md:opacity-100'}`}>
-              FIKRAX <span className="font-normal text-stone-500">AGENCY</span>
-            </span>
+            <img src={primaryLogo} alt="FikraX Agency" width="130" height="45" />
           </div>
           
           <div className="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide text-stone-600">
-            <a href="#about" onClick={scrollToSection('about')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">About</a>
-            <a href="#services" onClick={scrollToSection('services')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">Services</a>
-            <a href="#work" onClick={scrollToSection('work')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">Work</a>
-            <a href="#contact" onClick={scrollToSection('contact')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">Contact</a>
+            <a href="#about" onClick={scrollToSection('about')} className="hover:text-orbit transition-colors cursor-pointer uppercase">About</a>
+            <a href="#services" onClick={scrollToSection('services')} className="hover:text-orbit transition-colors cursor-pointer uppercase">Services</a>
+            <a href="#work" onClick={scrollToSection('work')} className="hover:text-orbit transition-colors cursor-pointer uppercase">Work</a>
+            <a href="#contact" onClick={scrollToSection('contact')} className="hover:text-orbit transition-colors cursor-pointer uppercase">Contact</a>
             <a 
               href="#contact" 
               onClick={scrollToSection('contact')}
@@ -148,11 +148,11 @@ const App: React.FC = () => {
 
       {/* Mobile Menu */}
       {menuOpen && (
-        <div className="fixed inset-0 z-40 bg-[#F9F8F4] flex flex-col items-center justify-center gap-8 text-xl font-serif animate-fade-in">
-            <a href="#about" onClick={scrollToSection('about')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">About</a>
-            <a href="#services" onClick={scrollToSection('services')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">Services</a>
-            <a href="#work" onClick={scrollToSection('work')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">Work</a>
-            <a href="#contact" onClick={scrollToSection('contact')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">Contact</a>
+        <div className="fixed inset-0 z-40 bg-[#F6F4ED] flex flex-col items-center justify-center gap-8 text-xl font-sans animate-fade-in">
+            <a href="#about" onClick={scrollToSection('about')} className="hover:text-orbit transition-colors cursor-pointer uppercase">About</a>
+            <a href="#services" onClick={scrollToSection('services')} className="hover:text-orbit transition-colors cursor-pointer uppercase">Services</a>
+            <a href="#work" onClick={scrollToSection('work')} className="hover:text-orbit transition-colors cursor-pointer uppercase">Work</a>
+            <a href="#contact" onClick={scrollToSection('contact')} className="hover:text-orbit transition-colors cursor-pointer uppercase">Contact</a>
             <a 
               href="#contact" 
               onClick={scrollToSection('contact')}
@@ -164,7 +164,7 @@ const App: React.FC = () => {
       )}
 
       {/* Hero Section */}
-      <header className="relative h-screen flex items-center justify-center overflow-hidden bg-stone-950">
+      <header className="relative min-h-screen pt-32 pb-24 flex items-center justify-center overflow-hidden bg-stone-950">
         <HeroScene />
         
         {/* Gradient Overlay for depth */}
@@ -176,7 +176,7 @@ const App: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="inline-block mb-6 px-4 py-1.5 border border-nobel-gold/30 text-nobel-gold text-[10px] tracking-[0.3em] uppercase font-bold rounded-full backdrop-blur-md bg-white/5"
+            className="inline-block mb-6 px-4 py-1.5 border border-orbit/30 text-orbit text-[10px] tracking-[0.3em] uppercase font-bold rounded-full backdrop-blur-md bg-white/5"
           >
             Cairo • Digital Excellence • Agency
           </motion.div>
@@ -185,10 +185,10 @@ const App: React.FC = () => {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.2 }}
-            className="font-serif text-6xl md:text-8xl lg:text-[10rem] font-medium leading-[0.85] mb-8 text-white tracking-tighter"
+            className="font-sans text-6xl md:text-8xl lg:text-[10rem] font-medium leading-[0.85] mb-8 text-white tracking-tighter"
           >
-            FIKRA-<span className="text-nobel-gold">X</span> <br/>
-            <span className="italic font-normal text-nobel-gold/80 text-4xl md:text-6xl lg:text-7xl block mt-2 tracking-normal">Agency</span>
+            <img src={reverseLogo} alt="FikraX" className="mx-auto w-[min(68vw,51vh,490px)]" />
+            <span className="font-semibold text-white text-xl block mt-4 tracking-[.32em] uppercase">Agency</span>
           </motion.h1>
 
           <motion.p 
@@ -206,9 +206,9 @@ const App: React.FC = () => {
             transition={{ duration: 0.8, delay: 1 }}
             className="flex justify-center"
           >
-             <a href="#about" onClick={scrollToSection('about')} className="group flex flex-col items-center gap-4 text-[10px] font-bold tracking-[0.3em] text-stone-400 hover:text-nobel-gold transition-colors cursor-pointer">
+             <a href="#about" onClick={scrollToSection('about')} className="group flex flex-col items-center gap-4 text-[10px] font-bold tracking-[0.3em] text-stone-400 hover:text-orbit transition-colors cursor-pointer">
                 <span>SCROLL TO EXPLORE</span>
-                <div className="w-px h-12 bg-gradient-to-b from-nobel-gold to-transparent group-hover:h-16 transition-all duration-500"></div>
+                <div className="w-px h-12 bg-gradient-to-b from-orbit to-transparent group-hover:h-16 transition-all duration-500"></div>
              </a>
           </motion.div>
         </div>
@@ -220,28 +220,28 @@ const App: React.FC = () => {
           <div className="container mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-20 items-start">
             <div className="lg:col-span-5">
               <div className="inline-block mb-6 text-[10px] font-bold tracking-[0.3em] text-stone-400 uppercase">THE AGENCY</div>
-              <h2 className="font-serif text-5xl md:text-6xl mb-8 leading-[1.1] text-stone-900 tracking-tight">Digital Innovation <br/><span className="italic text-nobel-gold">In the Heart of Cairo</span></h2>
-              <div className="w-24 h-[1px] bg-nobel-gold mb-8"></div>
+              <h2 className="font-sans text-5xl md:text-6xl mb-8 leading-[1.1] text-stone-900 tracking-tight">Digital Innovation <br/><span className="text-orbit">In the Heart of Cairo</span></h2>
+              <div className="w-24 h-[1px] bg-orbit mb-8"></div>
               <p className="text-stone-500 font-mono text-xs uppercase tracking-widest">Est. 2024 • Cairo, Egypt</p>
             </div>
             <div className="lg:col-span-7 text-xl text-stone-600 leading-relaxed space-y-8 font-light">
-              <p className="text-2xl text-stone-900 font-serif leading-relaxed">
-                <span className="text-7xl float-left mr-4 mt-[-4px] font-serif text-nobel-gold leading-[0.8]">F</span>ikraX was founded on the belief that Egyptian businesses deserve world-class digital tools. We combine local market insights with global technology standards to create products that don't just work—they inspire.
+              <p className="text-2xl text-stone-900 font-sans leading-relaxed">
+                <span className="text-7xl float-left mr-4 mt-[-4px] font-sans text-orbit leading-[0.8]">F</span>ikraX was founded on the belief that Egyptian businesses deserve world-class digital tools. We combine local market insights with global technology standards to create products that don't just work—they inspire.
               </p>
               <p>
                 From sleek corporate websites to complex AI-driven data platforms, our team of designers and engineers works closely with you to turn your "Fikra" (idea) into a powerful digital reality. We are more than a vendor; we are your long-term technology partner.
               </p>
               <div className="pt-8 flex gap-12">
                 <div>
-                  <div className="text-3xl font-serif text-stone-900 mb-1">50+</div>
+                  <div className="text-3xl font-sans text-stone-900 mb-1">50+</div>
                   <div className="text-[10px] font-bold uppercase tracking-widest text-stone-400">Projects Launched</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-serif text-stone-900 mb-1">12</div>
+                  <div className="text-3xl font-sans text-stone-900 mb-1">12</div>
                   <div className="text-[10px] font-bold uppercase tracking-widest text-stone-400">Industry Awards</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-serif text-stone-900 mb-1">100%</div>
+                  <div className="text-3xl font-sans text-stone-900 mb-1">100%</div>
                   <div className="text-[10px] font-bold uppercase tracking-widest text-stone-400">Client Satisfaction</div>
                 </div>
               </div>
@@ -250,48 +250,48 @@ const App: React.FC = () => {
         </section>
 
         {/* Services Section */}
-        <section id="services" className="py-32 bg-[#F9F8F4] border-y border-stone-100">
+        <section id="services" className="py-32 bg-[#F6F4ED] border-y border-stone-100">
             <div className="container mx-auto px-6">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
                     <div>
                         <div className="inline-flex items-center gap-3 px-4 py-1.5 bg-white text-stone-500 text-[10px] font-bold tracking-[0.3em] uppercase rounded-full mb-8 border border-stone-200 shadow-sm">
-                            <Layout size={14} className="text-nobel-gold"/> OUR CAPABILITIES
+                            <Layout size={14} className="text-orbit"/> OUR CAPABILITIES
                         </div>
-                        <h2 className="font-serif text-5xl md:text-6xl mb-10 text-stone-900 tracking-tight">Full-Spectrum <br/>Digital Solutions</h2>
+                        <h2 className="font-sans text-5xl md:text-6xl mb-10 text-stone-900 tracking-tight">Full-Spectrum <br/>Digital Solutions</h2>
                         
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 mt-16">
                             <div className="space-y-4">
-                                <div className="w-10 h-10 bg-stone-900 text-nobel-gold rounded-lg flex items-center justify-center shadow-lg">
+                                <div className="w-10 h-10 bg-stone-900 text-orbit rounded-lg flex items-center justify-center shadow-lg">
                                     <Globe size={20} />
                                 </div>
-                                <h3 className="font-serif text-2xl text-stone-900">Web Systems</h3>
+                                <h3 className="font-sans text-2xl text-stone-900">Web Systems</h3>
                                 <p className="text-stone-500 text-sm leading-relaxed font-light">High-performance web applications and corporate ecosystems built for scale.</p>
                             </div>
                             <div className="space-y-4">
-                                <div className="w-10 h-10 bg-stone-900 text-nobel-gold rounded-lg flex items-center justify-center shadow-lg">
+                                <div className="w-10 h-10 bg-stone-900 text-orbit rounded-lg flex items-center justify-center shadow-lg">
                                     <Phone size={20} />
                                 </div>
-                                <h3 className="font-serif text-2xl text-stone-900">Mobile Products</h3>
+                                <h3 className="font-sans text-2xl text-stone-900">Mobile Products</h3>
                                 <p className="text-stone-500 text-sm leading-relaxed font-light">Intuitive iOS and Android experiences that keep users engaged and returning.</p>
                             </div>
                             <div className="space-y-4">
-                                <div className="w-10 h-10 bg-stone-900 text-nobel-gold rounded-lg flex items-center justify-center shadow-lg">
+                                <div className="w-10 h-10 bg-stone-900 text-orbit rounded-lg flex items-center justify-center shadow-lg">
                                     <Database size={20} />
                                 </div>
-                                <h3 className="font-serif text-2xl text-stone-900">AI & Data</h3>
+                                <h3 className="font-sans text-2xl text-stone-900">AI & Data</h3>
                                 <p className="text-stone-500 text-sm leading-relaxed font-light">Custom machine learning models and data visualization for strategic insights.</p>
                             </div>
                             <div className="space-y-4">
-                                <div className="w-10 h-10 bg-stone-900 text-nobel-gold rounded-lg flex items-center justify-center shadow-lg">
+                                <div className="w-10 h-10 bg-stone-900 text-orbit rounded-lg flex items-center justify-center shadow-lg">
                                     <Code size={20} />
                                 </div>
-                                <h3 className="font-serif text-2xl text-stone-900">Cloud Strategy</h3>
+                                <h3 className="font-sans text-2xl text-stone-900">Cloud Strategy</h3>
                                 <p className="text-stone-500 text-sm leading-relaxed font-light">Robust infrastructure and DevOps to ensure 99.9% uptime and security.</p>
                             </div>
                         </div>
                     </div>
                     <div className="relative">
-                        <div className="absolute -inset-4 bg-nobel-gold/5 blur-3xl rounded-full"></div>
+                        <div className="absolute -inset-4 bg-orbit/5 blur-3xl rounded-full"></div>
                         <ProcessFlowDiagram />
                     </div>
                 </div>
@@ -304,7 +304,7 @@ const App: React.FC = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-20 items-center">
                     <div className="lg:col-span-4">
                         <div className="inline-block mb-6 text-[10px] font-bold tracking-[0.3em] text-stone-400 uppercase">TECHNOLOGY</div>
-                        <h2 className="font-serif text-5xl mb-8 text-stone-900 tracking-tight">Our Modern <br/><span className="italic text-nobel-gold">Tech Stack</span></h2>
+                        <h2 className="font-sans text-5xl mb-8 text-stone-900 tracking-tight">Our Modern <br/><span className="text-orbit">Tech Stack</span></h2>
                         <p className="text-stone-500 text-lg font-light leading-relaxed">We leverage the latest technologies to build scalable, secure, and high-performance digital products.</p>
                     </div>
                     <div className="lg:col-span-8">
@@ -316,21 +316,21 @@ const App: React.FC = () => {
 
         {/* Impact Section */}
         <section className="py-32 bg-stone-900 text-white overflow-hidden relative">
-            <div className="absolute top-0 right-0 w-1/2 h-full bg-nobel-gold/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/4"></div>
+            <div className="absolute top-0 right-0 w-1/2 h-full bg-orbit/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/4"></div>
             <div className="container mx-auto px-6 relative z-10">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
                     <div>
-                        <div className="inline-block mb-6 text-[10px] font-bold tracking-[0.3em] text-nobel-gold uppercase">GROWTH & IMPACT</div>
-                        <h2 className="font-serif text-5xl md:text-6xl mb-10 leading-tight tracking-tight">Driving Real Results <br/>for <span className="italic text-nobel-gold">Local Business</span></h2>
+                        <div className="inline-block mb-6 text-[10px] font-bold tracking-[0.3em] text-orbit uppercase">GROWTH & IMPACT</div>
+                        <h2 className="font-sans text-5xl md:text-6xl mb-10 leading-tight tracking-tight">Driving Real Results <br/>for <span className="text-orbit">Local Business</span></h2>
                         <p className="text-stone-400 text-xl font-light leading-relaxed mb-12">Our products are designed to scale. We track every metric to ensure your digital investment delivers tangible growth and efficiency.</p>
                         
                         <div className="grid grid-cols-2 gap-12">
                             <div>
-                                <div className="text-4xl font-serif text-nobel-gold mb-2">2.4x</div>
+                                <div className="text-4xl font-sans text-orbit mb-2">2.4x</div>
                                 <p className="text-[10px] font-bold uppercase tracking-widest text-stone-500">Avg. Revenue Growth</p>
                             </div>
                             <div>
-                                <div className="text-4xl font-serif text-nobel-gold mb-2">40%</div>
+                                <div className="text-4xl font-sans text-orbit mb-2">40%</div>
                                 <p className="text-[10px] font-bold uppercase tracking-widest text-stone-500">Op. Efficiency Gain</p>
                             </div>
                         </div>
@@ -348,11 +348,11 @@ const App: React.FC = () => {
                 <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
                     <div className="max-w-2xl">
                         <div className="inline-block mb-6 text-[10px] font-bold tracking-[0.3em] text-stone-400 uppercase">SELECTED WORK</div>
-                        <h2 className="font-serif text-5xl md:text-6xl text-stone-900 tracking-tight">Crafting Digital <br/><span className="italic text-nobel-gold">Excellence</span></h2>
+                        <h2 className="font-sans text-5xl md:text-6xl text-stone-900 tracking-tight">Crafting Digital <br/><span className="text-orbit">Excellence</span></h2>
                     </div>
                     <div className="pb-2">
-                        <button className="group flex items-center gap-3 text-[10px] font-bold tracking-[0.3em] uppercase text-stone-900 hover:text-nobel-gold transition-colors">
-                            View All Projects <div className="w-8 h-[1px] bg-stone-900 group-hover:bg-nobel-gold transition-colors"></div>
+                        <button className="group flex items-center gap-3 text-[10px] font-bold tracking-[0.3em] uppercase text-stone-900 hover:text-orbit transition-colors">
+                            View All Projects <div className="w-8 h-[1px] bg-stone-900 group-hover:bg-orbit transition-colors"></div>
                         </button>
                     </div>
                 </div>
@@ -391,20 +391,20 @@ const App: React.FC = () => {
         </section>
 
         {/* Philosophy Section */}
-        <section className="py-32 bg-[#111] text-white relative overflow-hidden">
+        <section className="py-32 bg-[#111B2D] text-white relative overflow-hidden">
             <div className="absolute inset-0 opacity-20">
-                <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-nobel-gold/20 via-transparent to-transparent"></div>
+                <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-orbit/20 via-transparent to-transparent"></div>
             </div>
             <div className="container mx-auto px-6 relative z-10">
                 <div className="max-w-4xl mx-auto text-center">
-                    <div className="inline-block mb-10 text-[10px] font-bold tracking-[0.4em] text-nobel-gold uppercase">OUR PHILOSOPHY</div>
-                    <h2 className="font-serif text-5xl md:text-7xl mb-12 leading-[1.1] tracking-tight">Design Meets <br/><span className="italic text-nobel-gold">Engineering</span></h2>
+                    <div className="inline-block mb-10 text-[10px] font-bold tracking-[0.4em] text-orbit uppercase">OUR PHILOSOPHY</div>
+                    <h2 className="font-sans text-5xl md:text-7xl mb-12 leading-[1.1] tracking-tight">Design Meets <br/><span className="text-orbit">Engineering</span></h2>
                     <p className="text-stone-400 text-2xl font-light leading-relaxed mb-16 italic">
                         "We don't just build software; we build the future of Egyptian business. Every line of code is a step towards a more digital, efficient, and innovative Egypt."
                     </p>
                     <div className="flex flex-col items-center">
-                        <div className="w-16 h-16 bg-nobel-gold rounded-full mb-6 flex items-center justify-center text-stone-900 font-serif text-2xl italic">M</div>
-                        <div className="text-lg font-serif mb-1 tracking-wide">Mostafa Akram</div>
+                        <div className="w-16 h-16 bg-orbit rounded-full mb-6 flex items-center justify-center text-stone-900 font-sans text-2xl italic">M</div>
+                        <div className="text-lg font-sans mb-1 tracking-wide">Mostafa Akram</div>
                         <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-500">Founder & CEO, FikraX Agency</div>
                     </div>
                 </div>
@@ -412,22 +412,22 @@ const App: React.FC = () => {
         </section>
 
         {/* Contact Section */}
-        <section id="contact" className="py-32 bg-[#F9F8F4] border-t border-stone-100">
+        <section id="contact" className="py-32 bg-[#F6F4ED] border-t border-stone-100">
           <div className="container mx-auto px-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-20">
               <div className="lg:col-span-5">
                 <div className="inline-block mb-6 text-[10px] font-bold tracking-[0.3em] text-stone-400 uppercase">GET IN TOUCH</div>
-                <h2 className="font-serif text-5xl md:text-6xl mb-10 text-stone-900 tracking-tight">Let's Build Your <br/><span className="italic text-nobel-gold">Next Fikra</span></h2>
+                <h2 className="font-sans text-5xl md:text-6xl mb-10 text-stone-900 tracking-tight">Let's Build Your <br/><span className="text-orbit">Next Fikra</span></h2>
                 <p className="text-stone-500 text-lg font-light leading-relaxed mb-12">Ready to transform your business? Contact us today for a consultation and let's start building something extraordinary together.</p>
                 
                 <div className="space-y-8">
                   <div className="flex items-center gap-6 group">
-                    <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center text-stone-400 group-hover:text-nobel-gold group-hover:shadow-lg transition-all duration-500 border border-stone-100">
+                    <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center text-stone-400 group-hover:text-orbit group-hover:shadow-lg transition-all duration-500 border border-stone-100">
                       <Phone size={20} />
                     </div>
                     <div>
                       <div className="text-[10px] font-bold uppercase tracking-widest text-stone-400 mb-1">Call Us</div>
-                      <div className="text-xl font-serif text-stone-900">+201557525158</div>
+                      <div className="text-xl font-sans text-stone-900">+201557525158</div>
                     </div>
                   </div>
                 </div>
@@ -445,7 +445,7 @@ const App: React.FC = () => {
                           value={formData.name}
                           onChange={(e) => setFormData({...formData, name: e.target.value})}
                           placeholder="John Doe" 
-                          className="w-full bg-stone-50 border-none rounded-xl px-6 py-4 focus:ring-2 focus:ring-nobel-gold/20 transition-all outline-none text-stone-900 placeholder:text-stone-300" 
+                          className="w-full bg-stone-50 border-none rounded-xl px-6 py-4 focus:ring-2 focus:ring-orbit/20 transition-all outline-none text-stone-900 placeholder:text-stone-300" 
                         />
                       </div>
                       <div className="space-y-2">
@@ -456,7 +456,7 @@ const App: React.FC = () => {
                           value={formData.email}
                           onChange={(e) => setFormData({...formData, email: e.target.value})}
                           placeholder="john@example.com" 
-                          className="w-full bg-stone-50 border-none rounded-xl px-6 py-4 focus:ring-2 focus:ring-nobel-gold/20 transition-all outline-none text-stone-900 placeholder:text-stone-300" 
+                          className="w-full bg-stone-50 border-none rounded-xl px-6 py-4 focus:ring-2 focus:ring-orbit/20 transition-all outline-none text-stone-900 placeholder:text-stone-300" 
                         />
                       </div>
                     </div>
@@ -469,7 +469,7 @@ const App: React.FC = () => {
                           value={formData.phone}
                           onChange={(e) => setFormData({...formData, phone: e.target.value})}
                           placeholder="+20 123 456 7890" 
-                          className="w-full bg-stone-50 border-none rounded-xl px-6 py-4 focus:ring-2 focus:ring-nobel-gold/20 transition-all outline-none text-stone-900 placeholder:text-stone-300" 
+                          className="w-full bg-stone-50 border-none rounded-xl px-6 py-4 focus:ring-2 focus:ring-orbit/20 transition-all outline-none text-stone-900 placeholder:text-stone-300" 
                         />
                       </div>
                       <div className="space-y-2">
@@ -477,7 +477,7 @@ const App: React.FC = () => {
                         <select 
                           value={formData.subject}
                           onChange={(e) => setFormData({...formData, subject: e.target.value})}
-                          className="w-full bg-stone-50 border-none rounded-xl px-6 py-4 focus:ring-2 focus:ring-nobel-gold/20 transition-all outline-none text-stone-900 appearance-none cursor-pointer"
+                          className="w-full bg-stone-50 border-none rounded-xl px-6 py-4 focus:ring-2 focus:ring-orbit/20 transition-all outline-none text-stone-900 appearance-none cursor-pointer"
                         >
                           <option>Web Development</option>
                           <option>Mobile App</option>
@@ -494,7 +494,7 @@ const App: React.FC = () => {
                         value={formData.message}
                         onChange={(e) => setFormData({...formData, message: e.target.value})}
                         placeholder="Tell us about your project..." 
-                        className="w-full bg-stone-50 border-none rounded-xl px-6 py-4 focus:ring-2 focus:ring-nobel-gold/20 transition-all outline-none text-stone-900 placeholder:text-stone-300 resize-none"
+                        className="w-full bg-stone-50 border-none rounded-xl px-6 py-4 focus:ring-2 focus:ring-orbit/20 transition-all outline-none text-stone-900 placeholder:text-stone-300 resize-none"
                       ></textarea>
                     </div>
                     
@@ -513,7 +513,7 @@ const App: React.FC = () => {
                     <button 
                       type="submit" 
                       disabled={isSubmitting}
-                      className="w-full bg-stone-900 text-white font-bold text-[10px] tracking-[0.4em] uppercase py-6 rounded-xl hover:bg-nobel-gold transition-all duration-500 shadow-xl hover:shadow-nobel-gold/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full bg-stone-900 text-white font-bold text-[10px] tracking-[0.4em] uppercase py-6 rounded-xl hover:bg-orbit transition-all duration-500 shadow-xl hover:shadow-orbit/20 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {isSubmitting ? 'Sending...' : 'Send Message'}
                     </button>
@@ -526,10 +526,10 @@ const App: React.FC = () => {
 
       </main>
 
-      <footer className="bg-stone-950 text-stone-500 py-16 border-t border-stone-800">
+      <footer className="bg-stone-950 text-stone-300 py-16 border-t border-stone-800">
         <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
             <div className="text-center md:text-left">
-                <div className="text-white font-serif font-bold text-2xl mb-2 tracking-widest">FIKRAX</div>
+                <div className="text-white font-sans font-bold text-2xl mb-2 tracking-widest"><img src={reverseLogo} alt="FikraX" width="152" /></div>
                 <p className="text-sm max-w-xs">Empowering Egyptian businesses through innovative digital solutions.</p>
             </div>
             <div className="flex gap-8 text-xs font-bold uppercase tracking-widest">
@@ -546,3 +546,4 @@ const App: React.FC = () => {
 };
 
 export default App;
+
