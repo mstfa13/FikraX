@@ -50,7 +50,7 @@ const solutions = [
   [
     "reporting",
     "Business Intelligence & Automated Reporting",
-    "See what changed before the meeting.",
+"Know how your business is performing without chasing reports.",
     "When finance and sales report different totals, we reconcile their sources, agree on metric definitions and schedule a checked dashboard or email report.",
     "Sales + invoices",
     "Check refunds",
@@ -60,7 +60,7 @@ const solutions = [
   [
     "automation",
     "Business Process Automation",
-    "Move approvals out of crowded inboxes.",
+"Reduce repetitive work that consumes your team’s time.",
     "We extract details from incoming documents, route exceptions to the right person and sync approved records with your existing tools where possible.",
     "Invoice received",
     "Manager approves",
@@ -70,7 +70,7 @@ const solutions = [
   [
     "knowledge",
     "AI Knowledge & Assistance Systems",
-    "Find the current policy in one search.",
+"Give employees answers without searching through scattered documents.",
     "When answers are scattered across folders, we connect approved documents to a searchable knowledge base. Staff can check an AI answer against the original source.",
     "Staff question",
     "Search policies",
@@ -80,7 +80,7 @@ const solutions = [
   [
     "software",
     "Custom Business Software",
-    "Give every order a clear owner.",
+"Run your operations with software designed around your business.",
     "When shared spreadsheets hide handoffs, we build a web or mobile workspace around your process, with inventory checks, task assignments and customer updates.",
     "Order entered",
     "Stock reserved",
@@ -90,7 +90,7 @@ const solutions = [
   [
     "integration",
     "Data Infrastructure & Integration",
-    "Keep figures consistent across systems.",
+"Build a reliable, connected foundation for reporting, automation and AI.",
     "We connect disconnected databases and files through monitored pipelines. A shared warehouse and quality checks help teams catch missing records before reports go out.",
     "CRM + billing",
     "Validate records",
@@ -100,7 +100,7 @@ const solutions = [
   [
     "web",
     "Web Platforms & Digital Experiences",
-    "Help buyers find the right product.",
+"Make it easier for customers to find, compare and buy from you online.",
     "When customers need to call for basic details, we build searchable catalogs, websites and online stores where they can compare options and request a quote or buy.",
     "Browse catalog",
     "Compare specs",
@@ -151,7 +151,6 @@ function HeroScene(){
   </div>
 }
 
-
 const TeamCard = ({ name, role, delay }: { name: string, role: string, delay: string }) => {
   return (
     <motion.div 
@@ -196,12 +195,41 @@ className="group block min-w-0 cursor-pointer focus-visible:outline-2 outline-of
     );
 }
 
+import {Showcase,Demo,demoPath,demoIndex} from './Showcase';
+const paths=["/solutions/business-intelligence","/solutions/business-automation","/solutions/ai-knowledge-systems","/solutions/custom-software","/solutions/data-infrastructure","/solutions/web-platforms"];
+const path=location.pathname.replace(/\/$/,'');
+const solutionIndex=paths.indexOf(path), isAssessment=path==='/assessment', inside=!!path;
+const topic=solutions.find(s=>s[0]===new URLSearchParams(location.search).get('topic'));
+const areas=[
+ ['Your Monday meeting starts with a debate about whose spreadsheet is right. Refunds appear in one total but disappear from another.', 'Executive dashboard by branch|Agreed definitions for sales, refunds and margin|Scheduled reports and missing-data alerts','We start with one management report and reconcile it against a closed period. Your finance team checks the totals before we schedule refreshes.','Can we keep our spreadsheets?','Yes, if the structure is consistent. We can start with regular exports and assess direct connections later.','How do we know the figures are right?','We trace sample transactions to their source and agree which differences should trigger a review.','Review my reporting process'],
+ ['A supplier sends a second invoice while the first is waiting in someone’s inbox. Nobody knows whether either has been approved.', 'Document capture and duplicate checks|Approval rules by amount or team|Exception queue and accounting updates','We map one frequent request, test the routine path and run exceptions past your approvers before enabling automatic updates.','Can managers keep final approval?','Yes. You choose which actions need a named reviewer and which can run automatically.','What if a document is incomplete?','We can hold the record, identify missing fields and notify the person responsible for correcting it.','Explore my automation opportunities'],
+ ['New hires ask the same questions every week. Experienced staff find three versions of the same policy and have to guess which one applies.', 'Searchable library of approved documents|Answers with links to source passages|Access rules and an unanswered-question queue','We select a small document set and test real staff questions. Policy owners review citations, missing answers and access boundaries before wider use.','Who can see restricted documents?','We map access to employee roles and test with different accounts before launch.','What happens when a source is missing?','We design the assistant to flag gaps and point employees to a responsible person for confirmation.','Review my knowledge base'],
+ ['Sales promises stock that dispatch has already allocated. An order changes hands and the next person never sees the update.', 'Customer and order records|Inventory reservations and low-stock warnings|Assigned tasks and status history','We prototype the handoff between two teams. Staff walk a real order through the screens and check permissions before we migrate records.','Do we have to replace everything?','We identify what already works and check whether we can connect to it through an API or file exchange.','Can we move in stages?','A pilot can cover one workflow or branch. We compare migrated records and agree on a fallback before switching.','Map my operations'],
+ ['Customer IDs differ across billing and sales. A failed import goes unnoticed until a report is missing an entire branch.', 'Source and ownership map|Scheduled pipelines and a shared warehouse|Validation rules and failure alerts','We trace one metric to its sources, agree which records to trust and test the pipeline against late, duplicate and missing files.','Do we need a new warehouse?','Only if the current setup cannot support the agreed reporting and access needs. We review existing storage first.','Who handles failed updates?','We define alert recipients and document how to rerun a load and reconcile affected records.','Assess my data infrastructure'],
+ ['Buyers cannot tell which product fits their needs on a phone. Your team spends time forwarding PDFs and asking for missing quote details.', 'Mobile product catalog and filters|Product comparison and inquiry forms|Content editing and lead routing','We test a path from search to inquiry with sample products, verify mobile performance and check where each lead arrives before launch.','Can our team update the catalog?','We can include an editor or connect an existing product feed and train the people who maintain it.','Can we keep our existing domain?','We plan the domain switch with your host and map important old URLs to their new destinations.','Review my customer journey']
+];
+const pill='inline-block px-6 py-4 rounded-full bg-stone-900 text-white text-sm font-medium hover:bg-stone-700';
+const small='text-xs tracking-[.18em] uppercase font-semibold text-stone-600 mb-4';
+const heads='font-serif text-3xl md:text-4xl mb-5';
+function Commitments(){return <div className="grid sm:grid-cols-2 gap-x-5 gap-y-4 mt-7 text-sm">{[['Clear scope and milestones','Agree on deliverables and how to check progress.'],['Early working prototypes','Where useful, try a key workflow before the full build.'],['End-to-end implementation','We handle requirements, integration, testing and deployment.'],['Training and support','Get onboarding, documentation and an agreed support plan.']].map(([title,text])=><div key={title} className="border-t border-stone-300 pt-3"><b>{title}</b><p className="text-stone-600 mt-1">{text}</p></div>)}</div>}
+function Landing({i}:{i:number}){
+ const [id,name,outcome,desc,from,via,to]=solutions[i];
+ const [problem,items,process,q1,a1,q2,a2,cta]=areas[i],url='/assessment?topic='+id;
+ return <main><header className="bg-stone-950 text-white py-20"><div className="max-w-6xl mx-auto px-6"><p className="uppercase tracking-widest text-sm text-nobel-gold">{name}</p><h1 className="font-serif text-4xl md:text-6xl max-w-4xl leading-tight mt-5 mb-9">{outcome}</h1><div className="flex gap-6 items-center flex-wrap"><a href={url} className="bg-white text-stone-900 px-6 py-4 text-sm font-medium rounded-full">{cta} →</a><a href="#example">See an example ↓</a></div></div></header>
+ <div className="max-w-6xl mx-auto px-6 py-16 space-y-16 leading-relaxed"><div className="grid md:grid-cols-2 gap-10"><div><h2 className={small}>Sound familiar?</h2><p className="font-serif text-3xl">{problem}</p></div><div><h2 className={small}>How we help</h2><p>{desc}</p><h3 className="mt-5 font-semibold">What your system could include</h3><ul>{items.split('|').map(s=><li className="border-b border-stone-300 py-2" key={s}>{s}</li>)}</ul></div></div>
+ <section id="example" className="rounded-3xl bg-white p-6 md:p-10"><h2 className={small}>{i===5?'Selected work · GIAMMCO':'Illustrative workflow'}</h2>
+ <ol className="flex flex-wrap gap-4 my-6">{[from,via,to].map((s,j)=><li className="rounded-xl bg-stone-100 p-4 flex-auto" key={s}><span className="text-amber-800 mr-3">0{j+1}</span>{s}</li>)}</ol>
+ {i<4?<a className={pill} href={demoPath([0,1,3,2][i])}>Try the interactive demo →</a>:i===4?<p>If a billing file arrives twice, a duplicate check holds the second copy for review. The warehouse receives a single set of invoices.</p>:<a href="https://giammco.com/" target="_blank" rel="noopener noreferrer"><img loading="lazy" src={giHome} className="mb-5 w-full rounded-xl" alt="GIAMMCO water treatment website"/>Visit the bilingual equipment catalog ↗</a>}</section>
+ <section><h2 className={heads}>The FikraX <i className="text-nobel-gold">Method</i></h2><p>{process}</p><Commitments/></section>
+ <section><h2 className={heads}>Common questions</h2>{[[q1,a1],[q2,a2]].map(([q,a])=><details key={q} className="border-t border-stone-300 py-5"><summary className="cursor-pointer font-semibold">{q}</summary><p className="pt-3">{a}</p></details>)}</section><div className="flex gap-6 items-center flex-wrap"><a href={url} className={pill}>Get a Free Business Assessment →</a><a href={'/?topic='+id+'#contact'}>Discuss your project</a></div></div></main>
+}
+function AssessmentIntro(){return <div className="lg:col-span-5 space-y-6"><p className={small}>{topic?.[1]||'FikraX · IT & Data Firm'}</p><h1 className="font-serif text-5xl md:text-6xl">Free Business <i className="text-nobel-gold">Assessment</i></h1><p>For owners and team leads who know where work slows down and need help deciding what to fix first.</p><h2 className="text-2xl font-serif">What you’ll take away</h2><ul className="space-y-3 list-disc pl-5"><li>A breakdown of repeated tasks, delays and missing information in one workflow.</li><li>A shortlist of software, automation or data improvements, ranked by likely impact and effort.</li><li>A recommended first step and a way to measure it, such as time per report or orders awaiting approval.</li></ul><h2 className="text-2xl font-serif">What to prepare</h2><p>Describe one recent example, who was involved and what you wanted to happen. Leave out confidential details. No files or system access required.</p><h2 className="text-2xl font-serif">After you submit</h2><p>We’ll contact you by email to clarify the workflow, review options with you and recommend where to start. You decide whether to discuss implementation.</p></div>}
 const App: React.FC = () => {
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolled, setScrolled] = useState(inside);
   const [menuOpen, setMenuOpen] = useState(false);
 
   // Form State
-  const [formData, setFormData] = useState({ name: '', email: '', phone: '', subject: assessment, message: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', subject: isAssessment?assessment:topic?.[1]||assessment, message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
@@ -217,7 +245,7 @@ const App: React.FC = () => {
         method: 'POST',
         mode: 'no-cors', // Crucial for bypassing strict CORS policies on Google Apps Script
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(formData).toString(),
+        body: new URLSearchParams(isAssessment&&topic?{...formData,message:topic[1]+'\n'+formData.message}:formData).toString(),
       });
       
       // Because we use 'no-cors', the response type is 'opaque', making response.ok always 'false'.
@@ -233,13 +261,16 @@ const App: React.FC = () => {
   };
 
   useEffect(() => {
+if(inside){    const font=document.createElement('link');font.rel='stylesheet';font.href='https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap';document.head.appendChild(font); return ()=>font.remove()}
+ if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'}));
     const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const scrollToSection = (id: string) => (e: React.MouseEvent) => {
-    e.preventDefault();
+if(!inside)e.preventDefault();
+if(inside)return;
     setMenuOpen(false);
     const element = document.getElementById(id);
     if (element) {
@@ -253,34 +284,35 @@ const App: React.FC = () => {
       });
     }
   };
-const inquire=(subject:string)=>(e:React.MouseEvent)=>{setFormData(prev=>({...prev,subject}));setSubmitStatus('idle');scrollToSection('contact')(e);};
+
   return (
     <div className="min-h-screen bg-[#F9F8F4] text-stone-800 selection:bg-nobel-gold selection:text-white">
       
       {/* Navigation */}
       <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-[#F9F8F4]/90 backdrop-blur-md shadow-sm py-4' : 'bg-transparent py-6'}`}>
         <div className="container mx-auto px-6 flex justify-between items-center">
-          <div className="flex items-center gap-4 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-            <span className={`font-serif font-bold text-lg tracking-wide transition-opacity ${scrolled ? 'opacity-100' : 'opacity-0 md:opacity-100 md:text-white'}`}>
+          <div className="flex items-center gap-4 cursor-pointer" onClick={() => inside?location.assign('/'):window.scrollTo({ top: 0, behavior: 'smooth' })}>
+            <span className={`font-serif font-bold text-lg tracking-wide transition-opacity ${scrolled ? 'opacity-100' : 'text-white'}`}>
               FIKRAX <span className="font-normal text-nobel-gold">FIRM</span>
             </span>
           </div>
           
-          <div className="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide text-stone-600" style={{color:scrolled?undefined:"#eee"}}>
-            <a href="#about" onClick={scrollToSection('about')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">About</a>
-            <a href="#services" onClick={scrollToSection('services')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">Solutions</a>
-            <a href="#work" onClick={scrollToSection('work')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">Work</a>
-            <a href="#contact" onClick={scrollToSection('contact')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">Contact</a>
+          <div className="hidden lg:flex items-center gap-6 text-sm font-medium tracking-wide text-stone-600" style={{color:scrolled?undefined:"#eee"}}>
+            <a href="/#about" onClick={scrollToSection('about')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">About</a>
+            <a href="/#services" onClick={scrollToSection('services')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">Solutions</a>
+<a href="/#demos" onClick={scrollToSection('demos')} className="hover:text-nobel-gold uppercase">Demos</a>
+            <a href="/#work" onClick={scrollToSection('work')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">Work</a>
+            <a href="/#contact" onClick={scrollToSection('contact')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">Contact</a>
             <a 
-              href="#contact" 
-              onClick={scrollToSection('contact')}
-              className="px-5 py-2 bg-stone-900 text-white rounded-full hover:bg-stone-800 transition-colors shadow-sm cursor-pointer"
+href="/assessment"
+
+              className="px-5 py-2 bg-stone-900 text-white rounded-full border border-stone-500 hover:bg-stone-800 transition-colors shadow-sm cursor-pointer"
             >
-              Start a Project
+              Free Business Assessment
             </a>
           </div>
 
-          <button className="md:hidden p-2" aria-label="Toggle navigation" aria-expanded={menuOpen} style={{color:scrolled||menuOpen?'#1c1917':'white'}} data-nav="menu" onClick={() => setMenuOpen(!menuOpen)}>
+          <button className="lg:hidden p-2" aria-label="Toggle navigation" aria-expanded={menuOpen} style={{color:scrolled||menuOpen?'#1c1917':'white'}} data-nav="menu" onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? <X /> : <Menu />}
           </button>
         </div>
@@ -288,22 +320,24 @@ const inquire=(subject:string)=>(e:React.MouseEvent)=>{setFormData(prev=>({...pr
 
       {/* Mobile Menu */}
       {menuOpen && (
-        <div className="fixed inset-0 z-40 bg-[#F9F8F4] flex flex-col items-center justify-center gap-8 text-xl font-serif animate-fade-in">
-            <a href="#about" onClick={scrollToSection('about')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">About</a>
-            <a href="#services" onClick={scrollToSection('services')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">Solutions</a>
-            <a href="#work" onClick={scrollToSection('work')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">Work</a>
-            <a href="#contact" onClick={scrollToSection('contact')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">Contact</a>
+        <div className="fixed inset-0 overflow-auto py-20 z-40 bg-[#F9F8F4] flex flex-col items-center justify-center gap-5 text-lg font-serif animate-fade-in">
+            <a href="/#about" onClick={scrollToSection('about')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">About</a>
+            <a href="/#services" onClick={scrollToSection('services')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">Solutions</a>
+<a href="/#demos" onClick={scrollToSection('demos')} className="hover:text-nobel-gold uppercase">Demos</a>
+            <a href="/#work" onClick={scrollToSection('work')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">Work</a>
+            <a href="/#contact" onClick={scrollToSection('contact')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">Contact</a>
             <a 
-              href="#contact" 
-              onClick={scrollToSection('contact')}
+href="/assessment"
+
               className="px-6 py-3 bg-stone-900 text-white rounded-full shadow-lg cursor-pointer"
             >
-              Start a Project
+              Free Business Assessment
             </a>
         </div>
       )}
 
-      {/* Hero Section */}
+<div className={inside?'pt-20':''}>{solutionIndex>=0?<Landing i={solutionIndex}/>:demoIndex>=0?<Demo i={demoIndex} solution={paths[[0,1,3,2][demoIndex]]}/>:<>
+{!isAssessment&&<>
       <header className="relative min-h-[100svh] pt-28 pb-16 flex items-center justify-center overflow-hidden bg-stone-950">
         <HeroScene />
         
@@ -316,12 +350,12 @@ const inquire=(subject:string)=>(e:React.MouseEvent)=>{setFormData(prev=>({...pr
 <h1 className="font-serif text-[clamp(2rem,6vw,5.65rem)] leading-[1.07] mb-6 text-white tracking-tight text-balance">Less manual work. <br/>Better decisions. <br/><span className="italic text-nobel-gold">More room to grow.</span></h1>
 <p className="max-w-2xl mx-auto text-base md:text-xl text-stone-200 leading-relaxed mb-8 text-balance">We build software, data and automation systems that help businesses operate more efficiently without increasing administrative overhead.</p>
 <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
-<a href="#contact" onClick={inquire(assessment)} className="rounded-full bg-white text-stone-950 px-6 py-4 text-sm font-semibold hover:bg-nobel-gold transition-colors">Get a Free Business Assessment</a>
+<a href="/assessment" className="rounded-full bg-white text-stone-950 px-6 py-4 text-sm font-semibold hover:bg-nobel-gold transition-colors">Get a Free Business Assessment</a>
 <a href="#services" onClick={scrollToSection('services')} className="rounded-full border border-white/60 text-white hover:text-nobel-gold px-6 py-4 text-sm">See Our Solutions</a></div>
         </div>
       </header>
 
-      <main>
+</>}<main>{!isAssessment&&<>
         {/* About Section */}
         <section id="about" className="py-32 bg-white">
           <div className="container mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-20 items-start">
@@ -338,19 +372,8 @@ const inquire=(subject:string)=>(e:React.MouseEvent)=>{setFormData(prev=>({...pr
               <p>
                 That might mean connecting sales and inventory data, building a searchable product catalog or turning a weekly spreadsheet into a report that arrives on schedule.
               </p>
-              <div className="pt-8 grid grid-cols-3 gap-3">
-                <div>
-                  <div className="text-3xl font-serif text-stone-900 mb-1">6</div>
-                  <div className="text-[10px] font-bold uppercase tracking-widest text-stone-400">Solutions</div>
-                </div>
-                <div>
-                  <div className="text-3xl font-serif text-stone-900 mb-1">4</div>
-                  <div className="text-[10px] font-bold uppercase tracking-widest text-stone-400">Project examples</div>
-                </div>
-                <div>
-                  <div className="text-3xl font-serif text-stone-900 mb-1">4</div>
-                  <div className="text-[10px] font-bold uppercase tracking-widest text-stone-400">Delivery stages</div>
-                </div>
+<a className="inline-block mt-5 underline underline-offset-4" href="#demos">Try an interactive demo →</a>
+
               </div>
             </div>
           </div>
@@ -375,19 +398,19 @@ const inquire=(subject:string)=>(e:React.MouseEvent)=>{setFormData(prev=>({...pr
  <p className="text-stone-600 leading-relaxed mt-5">{description}</p>
  <figure className="mt-5 p-4 bg-stone-50 rounded-xl"><figcaption className="uppercase tracking-widest text-[10px] text-stone-600 mb-3">Example workflow</figcaption>
  <ol className="flex flex-wrap items-center gap-2 text-xs font-medium">{[from,via,to].map((name,i)=><li key={name} className="flex items-center gap-2">{i>0&&<span aria-hidden="true" className="text-amber-800">→</span>}<span className={i===2?'bg-stone-900 text-white p-2 rounded-md':'bg-white border border-stone-200 rounded-md p-2'}>{name}</span></li>)}</ol></figure>
- <a className="inline-block mt-5 font-semibold text-sm underline underline-offset-4 decoration-nobel-gold" href="#contact" onClick={inquire(title)}>{cta} →</a></details>
+ <a className="inline-block mt-5 font-semibold text-sm underline underline-offset-4 decoration-nobel-gold" href={paths[i]}>Explore this solution →</a></details>
 })}</div>
                     </div>
-<div className="relative lg:sticky lg:top-24 min-w-0">
+<div className="relative lg:sticky lg:top-8 min-w-0">
                         <div className="absolute -inset-4 bg-nobel-gold/5 blur-3xl rounded-full"></div>
-                        <ProcessFlowDiagram />
+                        <ProcessFlowDiagram /><div className="relative"><Commitments/><a className="inline-block mt-6 underline underline-offset-4" href="/assessment">Get a Free Business Assessment →</a></div>
                     </div>
                 </div>
             </div>
         </section>
 
-        {/* Tech Stack Section */}
-        <section className="py-32 bg-white">
+<Showcase/>
+        <section className="py-32 bg-[#F9F8F4]">
             <div className="container mx-auto px-6">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-20 items-center">
                     <div className="lg:col-span-4">
@@ -424,7 +447,7 @@ const inquire=(subject:string)=>(e:React.MouseEvent)=>{setFormData(prev=>({...pr
                         </div>
                     </div>
                     <div className="bg-white/5 backdrop-blur-sm p-3 min-w-0 rounded-3xl border border-white/10 shadow-2xl">
-                        <GrowthMetricDiagram />
+<p className="text-sm text-center text-stone-200 p-3">Illustrative figures only · No client results</p>                        <GrowthMetricDiagram />
                     </div>
                 </div>
             </div>
@@ -473,7 +496,7 @@ const inquire=(subject:string)=>(e:React.MouseEvent)=>{setFormData(prev=>({...pr
                         link="https://ascension-landing.vercel.app/"
                     />
                 </div>
-            </div>
+<a className="mt-12 inline-block underline underline-offset-4" href="#contact">Discuss your project →</a>            </div>
         </section>
 
         {/* Philosophy Section */}
@@ -497,11 +520,11 @@ const inquire=(subject:string)=>(e:React.MouseEvent)=>{setFormData(prev=>({...pr
             </div>
         </section>
 
-        {/* Contact Section */}
+</>}
         <section id="contact" className="py-32 bg-[#F9F8F4] border-t border-stone-100">
           <div className="container mx-auto px-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-20">
-              <div className="lg:col-span-5">
+{isAssessment?<AssessmentIntro/>:              <div className="lg:col-span-5">
                 <div className="inline-block mb-6 text-[10px] font-bold tracking-[0.3em] text-stone-400 uppercase">GET IN TOUCH</div>
                 <h2 className="font-serif text-5xl md:text-6xl mb-10 text-stone-900 tracking-tight">Let's Build Your <br/><span className="italic text-nobel-gold">Next Fikra</span></h2>
                 <p className="text-stone-500 text-lg font-light leading-relaxed mb-12">For a free business assessment, describe one task that takes too long. We’ll review the workflow with you and recommend a first step, what it would involve and how to measure progress.</p>
@@ -517,49 +540,49 @@ const inquire=(subject:string)=>(e:React.MouseEvent)=>{setFormData(prev=>({...pr
                     </div>
                   </div>
                 </div>
-              </div>
+              </div>}
               
               <div className="lg:col-span-7 min-w-0">
                 <div className="bg-white p-5 md:p-12 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-stone-100">
                   <form className="space-y-8" onSubmit={handleFormSubmit}>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                       <div className="space-y-2">
-                        <label htmlFor="FullName" className="text-[10px] font-bold uppercase tracking-widest text-stone-400 ml-1">Full Name</label>
+                        <label htmlFor="FullName" className="text-[10px] font-bold uppercase tracking-widest text-stone-600 ml-1">Full Name</label>
 <input id="FullName" 
                           type="text" 
                           required
                           value={formData.name}
                           onChange={(e) => setFormData({...formData, name: e.target.value})}
                           placeholder="John Doe" 
-                          className="w-full bg-stone-50 border-none rounded-xl px-6 py-4 focus:ring-2 focus:ring-amber-700 transition-all outline-none text-stone-900 placeholder:text-stone-300" 
+                          className="w-full bg-stone-50 border-none rounded-xl px-6 py-4 focus:ring-2 focus:ring-amber-700 transition-all outline-none text-stone-900 placeholder:text-stone-500" 
                         />
                       </div>
                       <div className="space-y-2">
-                        <label htmlFor="EmailAddress" className="text-[10px] font-bold uppercase tracking-widest text-stone-400 ml-1">Email Address</label>
+                        <label htmlFor="EmailAddress" className="text-[10px] font-bold uppercase tracking-widest text-stone-600 ml-1">Email Address</label>
 <input id="EmailAddress" 
                           type="email" 
                           required
                           value={formData.email}
                           onChange={(e) => setFormData({...formData, email: e.target.value})}
                           placeholder="john@example.com" 
-                          className="w-full bg-stone-50 border-none rounded-xl px-6 py-4 focus:ring-2 focus:ring-amber-700 transition-all outline-none text-stone-900 placeholder:text-stone-300" 
+                          className="w-full bg-stone-50 border-none rounded-xl px-6 py-4 focus:ring-2 focus:ring-amber-700 transition-all outline-none text-stone-900 placeholder:text-stone-500" 
                         />
                       </div>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+{!isAssessment&&                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                       <div className="space-y-2">
-                        <label htmlFor="PhoneNumber" className="text-[10px] font-bold uppercase tracking-widest text-stone-400 ml-1">Phone Number</label>
+                        <label htmlFor="PhoneNumber" className="text-[10px] font-bold uppercase tracking-widest text-stone-600 ml-1">Phone Number</label>
 <input id="PhoneNumber" 
                           type="tel" 
                           required
                           value={formData.phone}
                           onChange={(e) => setFormData({...formData, phone: e.target.value})}
                           placeholder="+20 123 456 7890" 
-                          className="w-full bg-stone-50 border-none rounded-xl px-6 py-4 focus:ring-2 focus:ring-amber-700 transition-all outline-none text-stone-900 placeholder:text-stone-300" 
+                          className="w-full bg-stone-50 border-none rounded-xl px-6 py-4 focus:ring-2 focus:ring-amber-700 transition-all outline-none text-stone-900 placeholder:text-stone-500" 
                         />
                       </div>
                       <div className="space-y-2">
-                        <label htmlFor="Subject" className="text-[10px] font-bold uppercase tracking-widest text-stone-400 ml-1">Subject</label>
+                        <label htmlFor="Subject" className="text-[10px] font-bold uppercase tracking-widest text-stone-600 ml-1">Subject</label>
 <select id="Subject" 
                           value={formData.subject}
                           onChange={(e) => setFormData({...formData, subject: e.target.value})}
@@ -571,22 +594,22 @@ const inquire=(subject:string)=>(e:React.MouseEvent)=>{setFormData(prev=>({...pr
                           <option>Other Inquiry</option>
                         </select>
                       </div>
-                    </div>
+                    </div>}
                     <div className="space-y-2">
-                      <label htmlFor="Message" className="text-[10px] font-bold uppercase tracking-widest text-stone-400 ml-1">Message</label>
+                      <label htmlFor="Message" className="text-[10px] font-bold uppercase tracking-widest text-stone-600 ml-1">Message</label>
 <textarea id="Message" 
                         rows={5} 
                         required
                         value={formData.message}
                         onChange={(e) => setFormData({...formData, message: e.target.value})}
                         placeholder="What takes too long today? What would you like to change?" 
-                        className="w-full bg-stone-50 border-none rounded-xl px-6 py-4 focus:ring-2 focus:ring-amber-700 transition-all outline-none text-stone-900 placeholder:text-stone-300 resize-none"
+                        className="w-full bg-stone-50 border-none rounded-xl px-6 py-4 focus:ring-2 focus:ring-amber-700 transition-all outline-none text-stone-900 placeholder:text-stone-500 resize-none"
                       ></textarea>
                     </div>
                     
                     {submitStatus === 'success' && (
                       <div className="p-4 bg-green-50 text-green-700 rounded-xl text-sm border border-green-100">
-                        Message sent successfully! We will get back to you soon.
+                        Request sent from your browser. If you don’t hear back, please call us.
                       </div>
                     )}
                     
@@ -601,7 +624,7 @@ const inquire=(subject:string)=>(e:React.MouseEvent)=>{setFormData(prev=>({...pr
                       disabled={isSubmitting}
                       className="w-full bg-stone-900 text-white font-bold text-[10px] tracking-[0.4em] uppercase py-6 rounded-xl hover:bg-nobel-gold transition-all duration-500 shadow-xl hover:shadow-nobel-gold/20 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                      {isSubmitting ? 'Sending...' : 'Send Message'}
+                      {isSubmitting ? 'Sending...' : isAssessment?'Request my assessment':'Send Message'}
                     </button>
                   </form>
                 </div>
@@ -610,7 +633,7 @@ const inquire=(subject:string)=>(e:React.MouseEvent)=>{setFormData(prev=>({...pr
           </div>
         </section>
 
-      </main>
+</main></>}</div>
 
       <footer className="bg-stone-950 text-stone-500 py-16 border-t border-stone-800">
         <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
@@ -631,4 +654,5 @@ const inquire=(subject:string)=>(e:React.MouseEvent)=>{setFormData(prev=>({...pr
   );
 };
 
-export default App;
+function Check(){return <>{[360,768].map(w=><iframe key={w} title={'Preview '+w} width={w} height={800} src={location.pathname}/>)}</>}
+export default location.search==='?check-widths'?Check:App;
