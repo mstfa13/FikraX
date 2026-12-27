@@ -119,7 +119,7 @@ export const GrowthMetricDiagram: React.FC = () => {
                 <div className="inline-block mb-4 px-3 py-1 bg-stone-50 text-stone-400 text-[10px] font-bold tracking-[0.2em] uppercase rounded-full">METRICS</div>
                 <h3 className="font-serif text-3xl mb-4 text-stone-900 tracking-tight">Measuring Success</h3>
                 <p className="text-stone-500 text-sm mb-10 leading-relaxed font-light">
-                    We don't just build software; we drive measurable business results for our partners across the MENA region.
+                    Choose a metric to see how revenue, retention and processing speed can change over time.
                 </p>
                 <div className="flex flex-col gap-3">
                     {(['revenue', 'users', 'efficiency'] as const).map((m) => (
@@ -168,4 +168,3 @@ export const GrowthMetricDiagram: React.FC = () => {
         </div>
     )
 }
-
