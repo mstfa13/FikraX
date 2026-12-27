@@ -291,11 +291,11 @@ if(inside)return;
       {/* Navigation */}
       <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-[#F9F8F4]/90 backdrop-blur-md shadow-sm py-4' : 'bg-transparent py-6'}`}>
         <div className="container mx-auto px-6 flex justify-between items-center">
-          <div className="flex items-center gap-4 cursor-pointer" onClick={() => inside?location.assign('/'):window.scrollTo({ top: 0, behavior: 'smooth' })}>
-            <span className={`font-serif font-bold text-lg tracking-wide transition-opacity ${scrolled ? 'opacity-100' : 'text-white'}`}>
+          <a href="/" className="flex items-center gap-4 cursor-pointer">
+            <span className={`font-serif font-bold text-lg tracking-wide transition-opacity ${scrolled||menuOpen ? 'opacity-100' : 'text-white'}`}>
               FIKRAX <span className="font-normal text-nobel-gold">FIRM</span>
             </span>
-          </div>
+          </a>
           
           <div className="hidden lg:flex items-center gap-6 text-sm font-medium tracking-wide text-stone-600" style={{color:scrolled?undefined:"#eee"}}>
             <a href="/#about" onClick={scrollToSection('about')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">About</a>
@@ -389,7 +389,7 @@ href="/assessment"
                         <h2 className="font-serif text-5xl md:text-6xl mb-10 text-stone-900 tracking-tight">Our <span className="italic text-nobel-gold">Solutions</span></h2>
                         
 <div className="space-y-3">
-{solutions.map(([id,title,outcome,description,from,via,to,cta],i)=>{
+{solutions.map(([id,title,outcome,description,from,via,to],i)=>{
  const Icon=[Database,Code,Layout,Phone,Database,Globe][i];
  return <details key={id} id={id} open={i===0} className="group rounded-2xl bg-white border border-stone-200 p-5 sm:p-6 scroll-mt-28">
  <summary className="flex gap-4 cursor-pointer list-none items-center"><span className="w-10 h-10 shrink-0 grid place-items-center bg-stone-900 rounded-lg text-nobel-gold"><Icon size={19}/></span>
@@ -408,7 +408,19 @@ href="/assessment"
             </div>
         </section>
 
-<Showcase/>
+<style>{`
+          /* Fit a useful slice of the full demo inside each preview card. */
+          #demos article > [aria-hidden] > div {height:64cqw!important}
+          #demos article > [aria-hidden] > div > div {width:181.82%!important;transform:scale(.55)!important}
+          @container (max-width: 460px) {
+            #demos article > [aria-hidden] > div {height:91cqw!important}
+            #demos article > [aria-hidden] > div > div {width:238.1%!important;transform:scale(.42)!important}
+          }
+          @container (max-width: 320px) {
+            #demos article > [aria-hidden] > div {height:95cqw!important}
+            #demos article > [aria-hidden] > div > div {width:277.78%!important;transform:scale(.36)!important}
+          }
+        `}</style><Showcase/>
         <section className="py-32 bg-[#F9F8F4]">
             <div className="container mx-auto px-6">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-20 items-center">
@@ -653,5 +665,4 @@ href="/assessment"
   );
 };
 
-function Check(){return <>{[360,768].map(w=><iframe key={w} title={'Preview '+w} width={w} height={800} src={location.pathname}/>)}</>}
-export default location.search==='?check-widths'?Check:App;
+export default App;
