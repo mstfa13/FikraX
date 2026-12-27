@@ -631,5 +631,4 @@ const inquire=(subject:string)=>(e:React.MouseEvent)=>{setFormData(prev=>({...pr
   );
 };
 
-function SizeCheck(){return <div style={{display:'flex',alignItems:'flex-start'}}>{[360,768].map(width=><div key={width}><iframe title={'Preview '+width} width={width} height={820} src="/" style={{width,height:820}} onLoad={e=>{const f=e.currentTarget;const report=()=>{const doc=f.contentDocument!; f.nextElementSibling!.textContent=JSON.stringify({width,scroll:doc.documentElement.scrollWidth,sections:Array.from(doc.querySelectorAll('section')).map(x=>[x.id,x.scrollWidth]),buttons:doc.querySelectorAll('header a').length,links:doc.querySelectorAll('#projects a').length})};setTimeout(report,2500);setTimeout(report,8000)}}/><output/></div>)}</div>}
-export default location.search.includes('check-sizes') && window===window.top ? SizeCheck : App;
+export default App;
