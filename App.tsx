@@ -115,6 +115,22 @@ class SceneGuard extends React.Component<React.PropsWithChildren, {failed:boolea
   static getDerivedStateFromError(){return {failed:true}}
   render(){return this.state.failed ? null : this.props.children}
 }
+function WireFallback(){
+ const ref=React.useRef<SVGPathElement>(null);
+ useEffect(()=>{
+ const node=ref.current!,reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ let id=0,last=0,time=0,shown=true;
+ function tick(now:number){if(now-last>=40){time+=Math.min(now-last,80)/1000;last=now;node.setAttribute('d',project(time));node.setAttribute('transform','translate(0 '+(21*Math.sin(1.5*time))+') rotate('+(time*5.73)+')');} id=requestAnimationFrame(tick)}
+ function sync(){cancelAnimationFrame(id);if(shown&&!document.hidden&&!reduce.matches)id=requestAnimationFrame(tick)}
+ const observer=new IntersectionObserver(([e])=>{shown=e.isIntersecting;sync()});observer.observe(node.ownerSVGElement!);document.addEventListener('visibilitychange',sync);reduce.addEventListener('change',sync);
+ return ()=>{cancelAnimationFrame(id);observer.disconnect();document.removeEventListener('visibilitychange',sync);reduce.removeEventListener('change',sync)};
+ },[]);
+ return <svg aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none" viewBox="-900 -500 1800 1000" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#C5A059">
+<defs><path id="fx-wire" ref={ref} d={firstFrame}/></defs>
+<g opacity=".48"><circle r="544" strokeWidth="2"/><circle r="659" stroke="#999"/><use href="#fx-wire" strokeWidth="1.6"/><use href="#fx-wire" transform="translate(-520 -255) scale(.22)"/><use href="#fx-wire" transform="translate(488 247) scale(.28)" stroke="#aaa"/><use href="#fx-wire" transform="translate(235 -386) scale(.14)"/><use href="#fx-wire" transform="translate(-380 375) scale(.21)"/></g>
+<path stroke="white" opacity=".36" strokeLinecap="round" strokeWidth="1.25" d={Array.from({length:920},(_,i)=>'M'+(i*353%1801-900)+' '+(i*i*37%997-500)+'h.1').join('')}/>
+</svg>;
+}
 function HeroScene(){
   const host=React.useRef<HTMLDivElement>(null);
   const [active,setActive]=useState(false), [loaded,setLoaded]=useState(false), [ready,setReady]=useState(false);
@@ -122,18 +138,15 @@ function HeroScene(){
     document.querySelector('meta[name="description"]')?.remove();const meta=document.createElement("meta");meta.name="description";meta.content="FikraX is an IT and Data Firm building automated reports, connected business software, AI search and web platforms. Request a free business assessment.";document.head.appendChild(meta);
     const font=document.createElement('link');font.rel='stylesheet';font.href='https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap';document.head.appendChild(font);
     const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-    let onScreen=true;
-    function sync(){const play=onScreen&&!document.hidden&&!reduce.matches;setActive(play);if(play)setLoaded(true)}
+    let onScreen=true, supported:boolean|undefined;
+    function canPlay(){if(supported!==undefined)return supported;try{const gl=document.createElement('canvas').getContext('webgl2');supported=!!gl;gl?.getExtension('WEBGL_lose_context')?.loseContext()}catch{supported=false}return supported}
+    function sync(){const play=onScreen&&!document.hidden&&!reduce.matches;setActive(play);if(play&&canPlay())setLoaded(true)}
     const observer=new IntersectionObserver(([entry])=>{onScreen=entry.isIntersecting;sync()});
     observer.observe(host.current!); reduce.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);sync();
     return ()=>{meta.remove();font.remove();observer.disconnect();reduce.removeEventListener('change',sync);document.removeEventListener('visibilitychange',sync)};
   },[]);
   return <div aria-hidden="true" ref={host} className="absolute inset-0 pointer-events-none">
-   {!ready && (<svg aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none" viewBox="-900 -500 1800 1000" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#C5A059">
-<defs><path id="fx-wire"  d={firstFrame}/></defs>
-<g opacity=".36"><circle r="544" strokeWidth="2"/><circle r="659" stroke="#999"/><use href="#fx-wire" strokeWidth="1.6"/><use href="#fx-wire" transform="translate(-520 -255) scale(.22)"/><use href="#fx-wire" transform="translate(488 247) scale(.28)" stroke="#aaa"/><use href="#fx-wire" transform="translate(235 -386) scale(.14)"/><use href="#fx-wire" transform="translate(-380 375) scale(.21)"/></g>
-<path stroke="white" opacity=".36" strokeLinecap="round" strokeWidth="1.7" d={Array.from({length:380},(_,i)=>'M'+(i*353%1801-900)+' '+(i*i*37%997-500)+'h.1').join('')}/>
-</svg>)}
+   {!ready && <WireFallback/>}
    {loaded && <SceneGuard><React.Suspense fallback={null}><Scene active={active} ready={()=>setReady(true)}/></React.Suspense></SceneGuard>}
   </div>
 }
@@ -619,4 +632,4 @@ const inquire=(subject:string)=>(e:React.MouseEvent)=>{setFormData(prev=>({...pr
 };
 
 function SizeCheck(){return <div style={{display:'flex',alignItems:'flex-start'}}>{[360,768].map(width=><div key={width}><iframe title={'Preview '+width} width={width} height={820} src="/" style={{width,height:820}} onLoad={e=>{const f=e.currentTarget;const report=()=>{const doc=f.contentDocument!; f.nextElementSibling!.textContent=JSON.stringify({width,scroll:doc.documentElement.scrollWidth,sections:Array.from(doc.querySelectorAll('section')).map(x=>[x.id,x.scrollWidth]),buttons:doc.querySelectorAll('header a').length,links:doc.querySelectorAll('#projects a').length})};setTimeout(report,2500);setTimeout(report,8000)}}/><output/></div>)}</div>}
-export default location.search==='?check-sizes' && window===window.top ? SizeCheck : App;
+export default location.search.includes('check-sizes') && window===window.top ? SizeCheck : App;
