@@ -29,7 +29,7 @@ const DigitalElement = ({ position, color, scale = 1 }: { position: [number, num
         roughness={0.1}
         wireframe
         emissive={color}
-        emissiveIntensity={0.2}
+        emissiveIntensity={0.46}
       />
     </Icosahedron>
   );
@@ -47,16 +47,21 @@ const AbstractRing = ({ radius, color, speed = 0.05 }: { radius: number, color: 
   });
 
   return (
-    <Torus ref={ref} args={[radius, 0.01, 16, 200]} rotation={[Math.PI / 2, 0, 0]}>
+    <Torus ref={ref} args={[radius, 0.01, 6, 128]} rotation={[Math.PI / 2, 0, 0]}>
       <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.5} transparent opacity={0.4} />
     </Torus>
   );
 }
 
-export const HeroScene: React.FC = () => {
+function FirstFrame({ready}:{ready:()=>void}) {
+  const sent = useRef(false);
+  useFrame(()=>{if(!sent.current){sent.current=true;requestAnimationFrame(ready)}});
+  return null;
+}
+export const HeroScene = ({ready, active}:{ready:()=>void, active:boolean}) => {
   return (
     <div className="absolute inset-0 z-0 opacity-60 pointer-events-none">
-      <Canvas camera={{ position: [0, 0, 10], fov: 45 }}>
+      <Canvas frameloop={active?'always':'never'} dpr={[1,1.35]} gl={{antialias:true, powerPreference:'low-power'}} camera={{ position: [0, 0, 10], fov: 45 }}>
         <color attach="background" args={['#0c0a09']} />
         <ambientLight intensity={0.2} />
         <pointLight position={[10, 10, 10]} intensity={2} color="#C5A059" />
@@ -75,8 +80,11 @@ export const HeroScene: React.FC = () => {
            <DigitalElement position={[-4, -4, -3]} color="#888" scale={0.5} />
         </Float>
 
-        <Stars radius={100} depth={50} count={5000} factor={4} saturation={0} fade speed={1} />
-        <Environment preset="night" />
+        <Stars radius={100} depth={50} count={1800} factor={4} saturation={0} fade speed={1} />
+        {/* Keep reflections local. The distant HDR preset previously blocked the whole scene. */}
+        <hemisphereLight args={['#ffedd3','#504335',0.7]} />
+        <directionalLight color="#ffdfa0" position={[2,3,5]} intensity={1.4}/>
+        <FirstFrame ready={ready}/>
       </Canvas>
     </div>
   );
