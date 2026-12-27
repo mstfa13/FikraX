@@ -6,13 +6,68 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { HeroScene, StudioScene } from './components/QuantumScene';
+
 import { ProcessFlowDiagram, TechStackDiagram, GrowthMetricDiagram } from './components/Diagrams';
 import { ArrowDown, Menu, X, Code, Layout, Database, Globe, Mail, MapPin, Phone, ExternalLink } from 'lucide-react';
 import techbytesImg from './images/work/techbytes.png';
 import mariamsgalleryImg from './images/work/mariamsgallery.png';
-import zeeprivateImg from './images/work/zeeprivate.png';
+import giHome from './giammco-home.jpg';
+import giCatalog from './giammco-catalog.jpg';
 import ascensionImg from './images/work/phoenix.png';
+
+// First frame is SVG. Only the projected vertices change during animation.
+const phi = (1 + Math.sqrt(5))/2;
+const vertices:number[][] = [];
+for (const a of [-1,1]) for(const b of [-phi,phi]) vertices.push([0,a,b],[a,b,0],[b,0,a]);
+const adjacent=(i:number,j:number)=>Math.abs(vertices[i].reduce((s,v,k)=>s+(v-vertices[j][k])**2,0)-4)<0.001;
+const edges:number[][]=[];
+const midpoints=new Map<string,number>();
+function mid(i:number,j:number){
+ const key=i+'-'+j;
+ if(!midpoints.has(key)){
+  const p=vertices[i].map((v,k)=>v+vertices[j][k]);
+  vertices.push(p.map(v=>v*Math.hypot(1,phi)/Math.hypot(...p)));
+  midpoints.set(key,vertices.length-1);
+ }
+ return midpoints.get(key)!;
+}
+for(let i=0;i<12;i++) for(let j=i+1;j<12;j++) if(adjacent(i,j)){
+ const a=mid(i,j); edges.push([i,a],[a,j]);
+ for(let k=j+1;k<12;k++) if(adjacent(i,k)&&adjacent(j,k)){
+  const b=mid(i,k),c=mid(j,k); edges.push([a,b],[b,c],[c,a]);
+ }
+}
+function project(t:number){
+ const a=t*.28+.32,b=t*.19+.4,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
+ const points=vertices.map(([x,y,z])=>{
+  const u=x*ca+z*sa,v=z*ca-x*sa,f=1280/(10-y*sb-v*cb);
+  return (u*f).toFixed(1)+' '+((y*cb-v*sb)*f).toFixed(1);
+ });
+ return edges.map(([a,b])=>'M'+points[a]+'L'+points[b]).join('');
+}
+const firstFrame=project(0);
+function HeroScene(){
+ const ref=React.useRef<SVGPathElement>(null);
+ useEffect(()=>{
+  const font=document.createElement('link');font.rel='stylesheet';font.href='https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap';document.head.appendChild(font);
+  const node=ref.current!;
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let id=0,last=0,visible=true,time=0;
+  function tick(now:number){
+   if(now-last>=32){time+=Math.min(now-last,60)/1000;last=now;node.setAttribute('d',project(time));}
+   id=requestAnimationFrame(tick);
+  }
+  function sync(){cancelAnimationFrame(id);if(visible&&!reduce.matches&&!document.hidden)id=requestAnimationFrame(tick);}
+  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()});
+  observer.observe(node.ownerSVGElement!);reduce.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);
+  return ()=>{font.remove();observer.disconnect();cancelAnimationFrame(id);reduce.removeEventListener('change',sync);document.removeEventListener('visibilitychange',sync)};
+ },[]);
+ return <svg aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none" viewBox="-900 -500 1800 1000" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#C5A059">
+ <defs><path id="fx-wire" ref={ref} d={firstFrame}/></defs>
+ <g opacity=".36"><circle r="544" strokeWidth="2"/><circle r="659" stroke="#999"/><use href="#fx-wire" strokeWidth="1.6"/><use href="#fx-wire" transform="translate(-520 -255) scale(.22)"/><use href="#fx-wire" transform="translate(488 247) scale(.28)" stroke="#aaa"/><use href="#fx-wire" transform="translate(235 -386) scale(.14)"/><use href="#fx-wire" transform="translate(-380 375) scale(.21)"/></g>
+ <path stroke="white" opacity=".36" strokeLinecap="round" strokeWidth="1.7" d={Array.from({length:380},(_,i)=>'M'+(i*353%1801-900)+' '+(i*i*37%997-500)+'h.1').join('')}/>
+ </svg>;
+}
 
 const TeamCard = ({ name, role, delay }: { name: string, role: string, delay: string }) => {
   return (
@@ -42,7 +97,10 @@ const CaseStudyCard = ({ title, category, description, image, link }: { title: s
             onClick={() => link && window.open(link, '_blank')}
         >
             <div className="aspect-[4/5] bg-stone-100 rounded-2xl overflow-hidden mb-8 border border-stone-100 relative shadow-sm group-hover:shadow-2xl transition-all duration-700">
-                <img src={image} alt={title} className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" referrerPolicy="no-referrer" />
+                {image===giHome ? <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[#072d46] p-4">
+                  <img loading="lazy" src={giHome} alt="GIAMMCO homepage" className="w-full rounded-md shadow-xl" />
+                  <img loading="lazy" src={giCatalog} alt="GIAMMCO equipment catalog" className="w-full rounded-md shadow-xl" />
+                </div> : <img loading="lazy" decoding="async" src={image} alt={title} className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" referrerPolicy="no-referrer" />}
                 <div className="absolute inset-0 bg-stone-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
                     <div className="px-6 py-3 bg-white text-stone-900 text-[10px] font-bold tracking-[0.3em] uppercase rounded-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
                         {link ? 'Visit Website' : 'View Case Study'}
@@ -122,7 +180,7 @@ const App: React.FC = () => {
         <div className="container mx-auto px-6 flex justify-between items-center">
           <div className="flex items-center gap-4 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
             <span className={`font-serif font-bold text-lg tracking-wide transition-opacity ${scrolled ? 'opacity-100' : 'opacity-0 md:opacity-100'}`}>
-              FIKRAX <span className="font-normal text-stone-500">AGENCY</span>
+              FIKRAX <span className="font-normal text-stone-500">FIRM</span>
             </span>
           </div>
           
@@ -178,7 +236,7 @@ const App: React.FC = () => {
             transition={{ duration: 0.8 }}
             className="inline-block mb-6 px-4 py-1.5 border border-nobel-gold/30 text-nobel-gold text-[10px] tracking-[0.3em] uppercase font-bold rounded-full backdrop-blur-md bg-white/5"
           >
-            Cairo • Digital Excellence • Agency
+            Software • Data • Automation
           </motion.div>
           
           <motion.h1 
@@ -188,16 +246,16 @@ const App: React.FC = () => {
             className="font-serif text-6xl md:text-8xl lg:text-[10rem] font-medium leading-[0.85] mb-8 text-white tracking-tighter"
           >
             FIKRA-<span className="text-nobel-gold">X</span> <br/>
-            <span className="italic font-normal text-nobel-gold/80 text-4xl md:text-6xl lg:text-7xl block mt-2 tracking-normal">Agency</span>
+            <span className="italic font-normal text-nobel-gold/80 text-4xl md:text-6xl lg:text-7xl block mt-2 tracking-normal">IT and Data Firm</span>
           </motion.h1>
 
           <motion.p 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.6 }}
+            transition={{ duration: 0.45, delay: 0.1 }}
             className="max-w-2xl mx-auto text-lg md:text-xl text-stone-300 font-light leading-relaxed mb-12 text-balance"
           >
-            We bridge the gap between visionary ideas and technical reality. Building high-performance digital products for the next generation of Egyptian industry.
+            We build websites, business software and data systems that help teams automate reporting and find answers in their own data.
           </motion.p>
           
           <motion.div 
@@ -219,17 +277,17 @@ const App: React.FC = () => {
         <section id="about" className="py-32 bg-white">
           <div className="container mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-20 items-start">
             <div className="lg:col-span-5">
-              <div className="inline-block mb-6 text-[10px] font-bold tracking-[0.3em] text-stone-400 uppercase">THE AGENCY</div>
-              <h2 className="font-serif text-5xl md:text-6xl mb-8 leading-[1.1] text-stone-900 tracking-tight">Digital Innovation <br/><span className="italic text-nobel-gold">In the Heart of Cairo</span></h2>
+              <div className="inline-block mb-6 text-[10px] font-bold tracking-[0.3em] text-stone-400 uppercase">THE FIRM</div>
+              <h2 className="font-serif text-5xl md:text-6xl mb-8 leading-[1.1] text-stone-900 tracking-tight">Software and data <br/><span className="italic text-nobel-gold">built around your work</span></h2>
               <div className="w-24 h-[1px] bg-nobel-gold mb-8"></div>
-              <p className="text-stone-500 font-mono text-xs uppercase tracking-widest">Est. 2024 • Cairo, Egypt</p>
+              <p className="text-stone-500 font-mono text-xs uppercase tracking-widest">Established 2024</p>
             </div>
             <div className="lg:col-span-7 text-xl text-stone-600 leading-relaxed space-y-8 font-light">
               <p className="text-2xl text-stone-900 font-serif leading-relaxed">
-                <span className="text-7xl float-left mr-4 mt-[-4px] font-serif text-nobel-gold leading-[0.8]">F</span>ikraX was founded on the belief that Egyptian businesses deserve world-class digital tools. We combine local market insights with global technology standards to create products that don't just work—they inspire.
+                <span className="text-7xl float-left mr-4 mt-[-4px] font-serif text-nobel-gold leading-[0.8]">F</span>ikraX is an IT and Data Firm. We work with the people who run your operations to understand where information gets lost, which tasks repeat and what slows decisions down.
               </p>
               <p>
-                From sleek corporate websites to complex AI-driven data platforms, our team of designers and engineers works closely with you to turn your "Fikra" (idea) into a powerful digital reality. We are more than a vendor; we are your long-term technology partner.
+                That might mean connecting sales and inventory data, building a searchable product catalog or turning a weekly spreadsheet into a report that arrives on schedule.
               </p>
               <div className="pt-8 flex gap-12">
                 <div>
@@ -321,8 +379,8 @@ const App: React.FC = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
                     <div>
                         <div className="inline-block mb-6 text-[10px] font-bold tracking-[0.3em] text-nobel-gold uppercase">GROWTH & IMPACT</div>
-                        <h2 className="font-serif text-5xl md:text-6xl mb-10 leading-tight tracking-tight">Driving Real Results <br/>for <span className="italic text-nobel-gold">Local Business</span></h2>
-                        <p className="text-stone-400 text-xl font-light leading-relaxed mb-12">Our products are designed to scale. We track every metric to ensure your digital investment delivers tangible growth and efficiency.</p>
+                        <h2 className="font-serif text-5xl md:text-6xl mb-10 leading-tight tracking-tight">Measuring <br/><span className="italic text-nobel-gold">business impact</span></h2>
+                        <p className="text-stone-400 text-xl font-light leading-relaxed mb-12">We agree on what to measure before development begins, from the time it takes to prepare a report to the number of orders processed each day.</p>
                         
                         <div className="grid grid-cols-2 gap-12">
                             <div>
@@ -373,11 +431,11 @@ const App: React.FC = () => {
                         link="https://mariams-gallery.vercel.app/"
                     />
                     <CaseStudyCard 
-                        title="Zeeprivate Boxing"
-                        category="Fitness Platform"
-                        description="A dynamic landing page and booking system for a premium boxing gym, focusing on high-energy visuals and seamless user flow."
-                        image={zeeprivateImg}
-                        link="https://boxing-nine.vercel.app/"
+                        title="GIAMMCO"
+                        category="Industrial Website & Product Catalog"
+                        description="We built a bilingual website for a water treatment equipment supplier. Engineers can browse equipment by application, filter installations by sector and review plant capacities in English or Arabic."
+                        image={giHome}
+                        link="https://giammco.com/"
                     />
                     <CaseStudyCard 
                         title="Ascension Landing"
@@ -400,12 +458,12 @@ const App: React.FC = () => {
                     <div className="inline-block mb-10 text-[10px] font-bold tracking-[0.4em] text-nobel-gold uppercase">OUR PHILOSOPHY</div>
                     <h2 className="font-serif text-5xl md:text-7xl mb-12 leading-[1.1] tracking-tight">Design Meets <br/><span className="italic text-nobel-gold">Engineering</span></h2>
                     <p className="text-stone-400 text-2xl font-light leading-relaxed mb-16 italic">
-                        "We don't just build software; we build the future of Egyptian business. Every line of code is a step towards a more digital, efficient, and innovative Egypt."
+                        "Good software starts with a question. What should someone be able to do more easily tomorrow?"
                     </p>
                     <div className="flex flex-col items-center">
                         <div className="w-16 h-16 bg-nobel-gold rounded-full mb-6 flex items-center justify-center text-stone-900 font-serif text-2xl italic">M</div>
                         <div className="text-lg font-serif mb-1 tracking-wide">Mostafa Akram</div>
-                        <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-500">Founder & CEO, FikraX Agency</div>
+                        <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-500">Founder & CEO, FikraX</div>
                     </div>
                 </div>
             </div>
@@ -530,7 +588,7 @@ const App: React.FC = () => {
         <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
             <div className="text-center md:text-left">
                 <div className="text-white font-serif font-bold text-2xl mb-2 tracking-widest">FIKRAX</div>
-                <p className="text-sm max-w-xs">Empowering Egyptian businesses through innovative digital solutions.</p>
+                <p className="text-sm max-w-xs">IT and Data Firm • Software, automation and analytics.</p>
             </div>
             <div className="flex gap-8 text-xs font-bold uppercase tracking-widest">
                 <a href="https://www.linkedin.com/company/fikrax/posts/?feedView=all&viewAsMember=true" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">LinkedIn</a>
@@ -538,7 +596,7 @@ const App: React.FC = () => {
             </div>
         </div>
         <div className="text-center mt-12 text-[10px] text-stone-700 uppercase tracking-[0.2em]">
-            © 2024 FikraX Agency. All Rights Reserved.
+            © 2024 FikraX. All Rights Reserved.
         </div>
       </footer>
     </div>
