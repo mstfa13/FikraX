@@ -12,37 +12,29 @@ import { Play, RotateCcw, Activity, Cpu, BarChart2, Code, Layout, Rocket, Search
 export const ProcessFlowDiagram: React.FC = () => {
   const [activeStep, setActiveStep] = useState(0);
   const steps = [
-    { title: 'Discovery', icon: <Search size={18} />, desc: 'Deep dive into your business ecosystem and user psychology.' },
-    { title: 'Design', icon: <Layout size={18} />, desc: 'High-fidelity prototypes that balance aesthetics with conversion.' },
-    { title: 'Build', icon: <Code size={18} />, desc: 'Clean, maintainable codebases using modern, scalable stacks.' },
-    { title: 'Launch', icon: <Rocket size={18} />, desc: 'Strategic deployment and continuous performance optimization.' },
+    { title:'Discover', icon:<Search size={18}/>, desc:'Walk us through one task. We map the handoffs, agree on the outcome and identify the first problem worth solving.' },
+    { title:'Design', icon:<Layout size={18}/>, desc:'You review the scope, milestones and acceptance checks. Where useful, you can try a prototype before we commit to the full build.' },
+    { title:'Build', icon:<Code size={18}/>, desc:'We connect compatible systems and deliver usable features in stages. At each milestone, your team tests a real task against the agreed checks.' },
+    { title:'Launch & Support', icon:<Rocket size={18}/>, desc:'We plan the rollout with you, deploy the system and train users. You receive documentation and agree on support coverage and escalation contacts before launch.' }
   ];
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveStep(s => (s + 1) % steps.length);
-    }, 4000);
-    return () => clearInterval(interval);
-  }, []);
-
   return (
-    <div className="flex flex-col items-center p-12 bg-white rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-stone-100 my-8 relative overflow-hidden">
+    <div className="flex flex-col items-center p-5 sm:p-8 bg-white rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-stone-100 my-8 relative overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-nobel-gold/30 to-transparent"></div>
       <h3 className="font-serif text-2xl mb-12 text-stone-900 tracking-tight">The FikraX Method</h3>
       
-      <div className="flex flex-col md:flex-row items-center justify-between w-full gap-8 relative">
+      <div className="grid grid-cols-2 sm:grid-cols-4 items-start w-full gap-5 sm:gap-2 relative">
         {/* Connection Line */}
         <div className="absolute top-7 left-0 w-full h-[1px] bg-stone-100 hidden md:block"></div>
         
         {steps.map((step, i) => (
-          <div key={i} className="flex flex-col items-center relative z-10 flex-1 group cursor-pointer" onClick={() => setActiveStep(i)}>
+          <button type="button" aria-pressed={activeStep===i} key={i} className="flex flex-col items-center relative z-10 flex-1 group cursor-pointer" onClick={() => setActiveStep(i)}>
             <motion.div 
               className={`w-14 h-14 rounded-full flex items-center justify-center transition-all duration-700 ${activeStep === i ? 'bg-stone-900 text-nobel-gold shadow-xl scale-110' : 'bg-white text-stone-300 border border-stone-100 group-hover:border-stone-200'}`}
               animate={activeStep === i ? { y: -8 } : { y: 0 }}
             >
               {step.icon}
             </motion.div>
-            <h4 className={`mt-6 text-[10px] font-bold uppercase tracking-[0.2em] transition-colors duration-500 ${activeStep === i ? 'text-stone-900' : 'text-stone-400'}`}>{step.title}</h4>
+            <h4 className={`mt-6 text-[10px] font-bold uppercase tracking-[0.2em] transition-colors duration-500 ${activeStep === i ? 'text-stone-900' : 'text-stone-600'}`}>{step.title}</h4>
             
             {activeStep === i && (
               <motion.div 
@@ -50,12 +42,12 @@ export const ProcessFlowDiagram: React.FC = () => {
                 className="w-1 h-1 bg-nobel-gold rounded-full mt-2"
               />
             )}
-          </div>
+          </button>
         ))}
       </div>
       
-      <div className="mt-16 w-full">
-        <AnimatePresence mode="wait">
+      <div aria-live="polite" className="mt-8 min-h-36 w-full">
+        <AnimatePresence initial={false}>
           <motion.div 
             key={activeStep}
             initial={{ opacity: 0, x: 10 }}
@@ -84,7 +76,7 @@ export const TechStackDiagram: React.FC = () => {
   ];
 
   return (
-    <div className="flex flex-col p-10 bg-stone-950 text-stone-100 rounded-2xl border border-stone-800/50 my-8 shadow-2xl relative overflow-hidden">
+    <div className="flex flex-col p-5 sm:p-10 bg-stone-950 text-stone-100 rounded-2xl border border-stone-800/50 my-8 shadow-2xl relative overflow-hidden">
       <div className="absolute -top-24 -right-24 w-48 h-48 bg-nobel-gold/10 blur-[80px] rounded-full"></div>
       <h3 className="font-serif text-2xl mb-8 text-white tracking-tight">Our Technology Stack</h3>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full">
@@ -108,15 +100,15 @@ export const GrowthMetricDiagram: React.FC = () => {
     const [metric, setMetric] = useState<'revenue' | 'users' | 'efficiency'>('revenue');
     
     const data = {
-        revenue: { label: 'Revenue Growth', value: '+140%', base: 40, growth: 100, color: '#C5A059' },
+        revenue: { label: 'Revenue Growth', value: '+140%', base: 40, growth: 56, color: '#C5A059' },
         users: { label: 'User Retention', value: '85%', base: 30, growth: 55, color: '#888' },
-        efficiency: { label: 'Process Speed', value: '3x Faster', base: 20, growth: 60, color: '#C5A059' }
+        efficiency: { label: 'Process Speed', value: '3x Faster', base: 20, growth: 40, color: '#C5A059' }
     };
 
     return (
-        <div className="flex flex-col lg:flex-row gap-12 items-center p-12 bg-white rounded-2xl my-8 border border-stone-100 shadow-[0_8px_30px_rgb(0,0,0,0.02)]">
+        <div className="flex flex-col gap-5 items-center p-5 sm:p-8 bg-white rounded-2xl my-8 border border-stone-100 shadow-[0_8px_30px_rgb(0,0,0,0.02)]">
             <div className="flex-1">
-                <div className="inline-block mb-4 px-3 py-1 bg-stone-50 text-stone-400 text-[10px] font-bold tracking-[0.2em] uppercase rounded-full">METRICS</div>
+                <div className="inline-block mb-4 px-3 py-1 bg-stone-50 text-stone-400 text-[10px] font-bold tracking-[0.2em] uppercase rounded-full">Illustration · Sample data</div>
                 <h3 className="font-serif text-3xl mb-4 text-stone-900 tracking-tight">Measuring Success</h3>
                 <p className="text-stone-500 text-sm mb-10 leading-relaxed font-light">
                     Choose a metric to see how revenue, retention and processing speed can change over time.
@@ -134,7 +126,7 @@ export const GrowthMetricDiagram: React.FC = () => {
                 </div>
             </div>
             
-            <div className="relative w-full lg:w-80 aspect-square bg-stone-50 rounded-2xl border border-stone-100 p-12 flex flex-col justify-center items-center text-center overflow-hidden">
+            <div className="relative w-full max-w-64 aspect-square bg-stone-50 rounded-2xl border border-stone-100 p-12 flex flex-col justify-center items-center text-center overflow-hidden">
                 <div className="absolute inset-0 opacity-5 pointer-events-none">
                     <div className="w-full h-full border-[1px] border-stone-900 rounded-full scale-150"></div>
                     <div className="w-full h-full border-[1px] border-stone-900 rounded-full scale-125 absolute top-0 left-0"></div>
