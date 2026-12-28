@@ -507,10 +507,14 @@ href="/assessment"
                     <p className="text-stone-400 text-2xl font-light leading-relaxed mb-16 italic">
                         "Good software starts with a question. What should someone be able to do more easily tomorrow?"
                     </p>
-                    <div className="flex flex-col items-center">
-                        <div className="w-16 h-16 bg-nobel-gold rounded-full mb-6 flex items-center justify-center text-stone-900 font-serif text-2xl italic">M</div>
-                        <div className="text-lg font-serif mb-1 tracking-wide">Mostafa Akram</div>
-                        <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-500">Founder & CEO, FikraX</div>
+                    <div className="flex flex-col sm:flex-row justify-center items-center gap-10 sm:gap-16">
+                        {[['Mostafa Akram', 'MA'], ['Mahmoud Mohamed', 'MM']].map(([name, initials]) => (
+                            <div key={name} className="flex flex-col items-center">
+                                <div aria-hidden="true" className="w-16 h-16 bg-nobel-gold rounded-full mb-6 flex items-center justify-center text-stone-900 font-serif text-xl italic">{initials}</div>
+                                <div className="text-lg font-serif mb-1 tracking-wide">{name}</div>
+                                <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-400">Founder &amp; CEO, FikraX</div>
+                            </div>
+                        ))}
                     </div>
                 </div>
             </div>
