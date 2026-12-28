@@ -7,7 +7,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
-import { ProcessFlowDiagram, TechStackDiagram, GrowthMetricDiagram } from './components/Diagrams';
+import { ProcessFlowDiagram, GrowthMetricDiagram } from './components/Diagrams';
 import { ArrowDown, Menu, X, Code, Layout, Database, Globe, Mail, MapPin, Phone, ExternalLink } from 'lucide-react';
 import techbytesImg from './images/work/techbytes.png';
 import mariamsgalleryImg from './images/work/mariamsgallery.png';
@@ -421,21 +421,6 @@ href="/assessment"
             #demos article > [aria-hidden] > div > div {width:277.78%!important;transform:scale(.36)!important}
           }
         `}</style><Showcase/>
-        <section className="py-32 bg-[#F9F8F4]">
-            <div className="container mx-auto px-6">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-20 items-center">
-                    <div className="lg:col-span-4">
-                        <div className="inline-block mb-6 text-[10px] font-bold tracking-[0.3em] text-stone-400 uppercase">TECHNOLOGY</div>
-                        <h2 className="font-serif text-5xl mb-8 text-stone-900 tracking-tight">Our Modern <br/><span className="italic text-nobel-gold">Tech Stack</span></h2>
-                        <p className="text-stone-500 text-lg font-light leading-relaxed">Our capabilities span web and mobile development, AI, data engineering and cloud infrastructure. We choose tools that fit your current systems and the people who will maintain them.</p>
-                    </div>
-                    <div className="lg:col-span-8">
-                        <TechStackDiagram />
-                    </div>
-                </div>
-            </div>
-        </section>
-
         {/* Impact Section */}
         <section className="py-32 bg-stone-900 text-white overflow-hidden relative">
             <div className="absolute top-0 right-0 w-1/2 h-full bg-nobel-gold/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/4"></div>
